@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Configuración de estilos base para todo el proyecto */
+@layer base {
+  html, body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9; /* Fondo gris claro moderno */
+    color: #0f172a;            /* Texto slate oscuro */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================================================================
+   ⚙️ REQUERIMIENTO: CONTENEDOR CON CROP ESTRICTO 
+   Fija el tamaño máximo y oculta (corta) cualquier desborde de contenido.
+   ========================================================================== */
+.contact-container-fixed {
+  width: 300px;
+  height: 180px;
+  max-width: 300px;
+  max-height: 180px;
+  min-width: 300px;
+  min-height: 180px;
+  overflow: hidden;        /* Fuerza el "crop" de textos o imágenes que excedan el tamaño */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Estilo utilitario para truncar textos simples con puntos suspensivos (...) */
+.truncate-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Personalización sutil de las barras de desplazamiento dentro del Popup */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+
+/* Animación de entrada fluida para el Popup de detalle completo */
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-popup {
+  animation: popupFadeIn 0.18s ease-out forwards;
+}
